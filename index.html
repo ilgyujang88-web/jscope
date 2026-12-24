@@ -281,10 +281,10 @@ document.getElementById('pause').onclick=e=>{
   if(paused){clearTimeout(timer); bar.classList.remove('run');} else startBar();
 };
 
-const FILM={wide:'video/film.mp4',tall:'video/film_m.mp4'};
+const FILM='video/film.mp4';
 const film=document.getElementById('film'), fv=document.getElementById('filmV'), pz=document.getElementById('pause'); let held=false;
 document.getElementById('filmOpen').onclick=()=>{
-  film.classList.remove('bad'); fv.src=innerHeight>innerWidth?FILM.tall:FILM.wide;
+  film.classList.remove('bad'); fv.src=FILM;
   held=!paused; if(held) pz.click();
   film.showModal(); document.documentElement.style.overflow='hidden';
   const p=fv.play(); if(p) p.catch(()=>{});
